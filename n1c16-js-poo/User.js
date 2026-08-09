@@ -1,18 +1,29 @@
 export default class User {
+    #nome
+    #email
+    #nascimento
+    #role
+    #ativo
+    
     constructor(nome, email, nascimento, role, ativo=true) {
-        this.nome = nome;
-        this.email = email;
-        this.nascimento = nascimento;
-        this.role = role || 'estudante';
-        this.ativo = ativo;
+        this.#nome = nome;
+        this.#email = email;
+        this.#nascimento = nascimento;
+        this.#role = role || 'estudante';
+        this.#ativo = ativo;
+    }
+
+    #montaObjetoUser() {
+        return ({
+            nome: this.#nome,
+            email: this.#email,
+            nascimento: this.#nascimento,
+            role: this.#role,
+            ativo: this.#ativo
+        });
     }
 
     exibirInfos() {
-        return `${this.nome} - ${this.email}`;
+        return `${this.#montaObjetoUser().nome} - ${this.#montaObjetoUser().email}`;
     }
 }
-
-const exibirInfosUser = new User('Márcia', 'mag@gmail.com', '1990-07-22');
-// console.log(exibirInfosUser);
-// console.log(exibirInfosUser.exibirInfos());
-// console.log(User.prototype.isPrototypeOf(exibirInfosUser)); // true
