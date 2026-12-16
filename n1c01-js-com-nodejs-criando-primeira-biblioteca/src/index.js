@@ -6,18 +6,27 @@ const showArgs = process.argv; // informa o caminho de cada elemento exibido no 
 const filePath = showArgs[2];
 
 fs.readFile(filePath, 'utf-8', (err, texto) => {
-    quebraEmParagrafos(texto)
-    // verificaPalavrasRepetidas(texto)
+    try {
+        if(err) throw err;
+        console.log(err)
+        contaPalavras(texto);
+    } catch(err) {
+        if(err.code === 'ENOENT') console.log('Caminho do arquivo não informado corretamente.');
+        else console.log('outro erro');
+    }
 })
 
-function quebraEmParagrafos(texto) {
-    const paragrafos = texto.toLowerCase().split('\r\n')
-    const contagem = paragrafos.flatMap((paragrafo) => {
+function contaPalavras(texto){
+    const paragrafo = extraiParagrafos(texto)
+    const contagem = paragrafo.flatMap((paragrafo) => {
         if(!paragrafo) return [];
         return verificaPalavrasRepetidas(paragrafo)
     })
-    // .filter(paragrafo => paragrafo).map(paragrafo => { })
     console.log(contagem);
+}
+
+function extraiParagrafos(texto){
+    return texto.toLowerCase().split('\r\n')
 }
 
 function limpaPalavras(palavra) {
